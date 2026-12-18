@@ -94,7 +94,7 @@ test('machine-readable entry points describe the published site', () => {
   assert.match(llms, /^# Apache Maka \(Incubating\)$/mu);
   assert.ok(
     llms.includes(
-      'Apache Maka (Incubating) is a local-first, native AI agent workspace powered by one Rust + NSH engine across desktop (zero Electron), iOS, terminal, and Web.',
+      'Apache Maka (Incubating) is a local-first, native AI agent workspace powered by one Rust + NSH engine across desktop (zero Electron), iOS, pixel terminal, and Web',
     ),
   );
   for (const url of canonicalUrls) assert.ok(llms.includes(url), url);
@@ -255,6 +255,41 @@ test('browser connector privacy policy covers the extension, permissions and lim
       hrefs(html).has('https://developer.chrome.com/docs/webstore/program-policies/limited-use/'),
       locale,
     );
+  }
+});
+
+test('public product pages feature Baka and avoid internal tool or schema jargon', () => {
+  const forbidden = [
+    'dedupeKey',
+    'SessionManage',
+    'SettingsUpdate',
+    'QuickToolsSettingsUpdate',
+    'ScheduledTask',
+    'kind: "script"',
+    'ContinueRun',
+    'continue_run',
+    'NotePatch',
+    'QuoteRef',
+    'PrepareProactiveSummary',
+    'BotChoiceCard',
+    'load("state")',
+    'tools.Shell',
+    'CompactContext',
+    'resumeModel',
+    'AgentRole',
+    'maka-theme',
+    'agent_run',
+    'Maka Bot',
+  ];
+  for (const locale of locales) {
+    const homeHtml = page(`${locale}/index.html`);
+    assert.ok(homeHtml.includes('Baka'), `${locale} homepage must feature Baka`);
+    for (const path of ['index.html', 'downloads/index.html']) {
+      const html = page(`${locale}/${path}`);
+      for (const token of forbidden) {
+        assert.ok(!html.includes(token), `${locale}/${path} leaked internal jargon: ${token}`);
+      }
+    }
   }
 });
 

@@ -18,8 +18,8 @@
  * under the License.
  */
 import { Image } from 'astro:assets';
-import desktopWorkers from '../assets/desktop-workers.png';
 import desktopWorkbench from '../assets/desktop-workbench.png';
+import desktopWorkers from '../assets/desktop-workers.png';
 import { links } from '../copy/links';
 import type { Copy } from '../copy/types';
 import Site from '../layouts/Site.astro';
@@ -31,7 +31,8 @@ interface Props {
 const { copy } = Astro.props;
 const l = copy.locale;
 const downloads = `/${l}/downloads/`;
-const cap = copy.capabilities;
+const ws = copy.workspace;
+const beyond = copy.beyond;
 ---
 
 <Site copy={copy} page="home" title={copy.siteName} description={copy.positioning}>
@@ -71,60 +72,25 @@ const cap = copy.capabilities;
     </div>
   </header>
 
+  <!-- Chapter 1: Core Workspace (Baka + Right-Hand Stage + Notes & Global Launcher) -->
   <section class="sec" id="features">
     <div class="sec-h">
       <div>
-        <div class="sec-eyebrow">{cap.eyebrow}</div>
-        <h2>{cap.h2}</h2>
+        <div class="sec-eyebrow">{ws.eyebrow}</div>
+        <h2>{ws.h2}</h2>
       </div>
-      <p>{cap.lede}</p>
+      <p>{ws.lede}</p>
     </div>
 
     <div class="bento">
-      <!-- 01. Native Everywhere -->
-      <article class="tile c7">
-        <div class="tile-eyebrow">{cap.native.eyebrow}</div>
-        <h3>{cap.native.h3}</h3>
-        <p>{cap.native.p}</p>
-        <div class="fig">
-          <div class="surface-grid">
-            {cap.native.surfaces.map((s) => (
-              <div class="surface-item">
-                <b>{s.name}</b>
-                <span>{s.detail}</span>
-              </div>
-            ))}
-          </div>
-          <div class="live-strip">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>{cap.native.status}</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 02. Personal Bot & 6 IM Channels -->
-      <article class="tile c5 accent">
-        <div class="tile-eyebrow">{cap.bot.eyebrow}</div>
-        <h3>{cap.bot.h3}</h3>
-        <p>{cap.bot.p}</p>
-        <div class="fig">
-          <div class="chip-grid">
-            {cap.bot.channels.map((ch) => <span class="ch-chip">{ch}</span>)}
-          </div>
-          <div class="pillar-row">
-            {cap.bot.pillars.map((item) => <span class="pillar">{item}</span>)}
-          </div>
-        </div>
-      </article>
-
-      <!-- 03. Rooms & Parallel Workers (Full-width showcase with live screenshot) -->
-      <article class="tile c12 showcase">
+      <!-- 01. Baka — Spotlight Feature Card -->
+      <article class="tile c12 accent baka-card">
         <div class="showcase-copy">
-          <div class="tile-eyebrow">{cap.rooms.eyebrow}</div>
-          <h3>{cap.rooms.h3}</h3>
-          <p>{cap.rooms.p}</p>
+          <div class="tile-eyebrow">{ws.baka.eyebrow}</div>
+          <h3>{ws.baka.h3}</h3>
+          <p>{ws.baka.p}</p>
           <ul class="hl-list">
-            {cap.rooms.highlights.map((item) => (
+            {ws.baka.highlights.map((item) => (
               <li>
                 <b>{item.title}</b>
                 <span>{item.detail}</span>
@@ -132,50 +98,219 @@ const cap = copy.capabilities;
             ))}
           </ul>
         </div>
+
+        <div class="baka-preview">
+          <div class="action-card">
+            <div class="action-top">
+              <span class="action-who"><i class="live-dot" aria-hidden="true"></i>{ws.baka.cardHeader}</span>
+              <span class="action-badge">{ws.baka.cardBadge}</span>
+            </div>
+            <div class="action-title">{ws.baka.cardTitle}</div>
+            <p class="action-body">{ws.baka.cardBody}</p>
+            <div class="action-btns">
+              <span class="fake-btn primary">{ws.baka.cardActions[0]}</span>
+              <span class="fake-btn">{ws.baka.cardActions[1]}</span>
+            </div>
+          </div>
+
+          <div class="channels-box">
+            <span class="eco-label">{ws.baka.channelsLabel}</span>
+            <div class="chip-grid">
+              {ws.baka.channels.map((ch) => <span class="ch-chip">{ch}</span>)}
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02. Right-Hand Stage (IDE + Office Reader + Cross-Format Select & Ask) -->
+      <article class="tile c7">
+        <div class="tile-eyebrow">{ws.stage.eyebrow}</div>
+        <h3>{ws.stage.h3}</h3>
+        <p>{ws.stage.p}</p>
+        <div class="fig">
+          <div class="surface-grid">
+            {ws.stage.formats.map((f) => (
+              <div class="surface-item">
+                <b>{f.name}</b>
+                <span>{f.detail}</span>
+              </div>
+            ))}
+          </div>
+          <div class="quote-bar">
+            <span class="quote-cap">{ws.stage.quoteCalloutLabel}</span>
+            <div class="quote-row">
+              {ws.stage.quotes.map((q) => <span class="quote-chip">{q}</span>)}
+              <span class="quote-cta">{ws.stage.quoteAction}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03. Local Notes + Global Productivity Launcher -->
+      <article class="tile c5 plain">
+        <div class="tile-eyebrow">{ws.daily.eyebrow}</div>
+        <h3>{ws.daily.h3}</h3>
+        <p>{ws.daily.p}</p>
+        <div class="fig sub-stack">
+          <div class="sub-box">
+            <b>{ws.daily.notesTitle}</b>
+            <span>{ws.daily.notesBody}</span>
+            <div class="pillar-row">
+              {ws.daily.notesTags.map((t) => <span class="pillar">{t}</span>)}
+            </div>
+          </div>
+          <div class="sub-box">
+            <b>{ws.daily.launcherTitle}</b>
+            <span>{ws.daily.launcherBody}</span>
+            <div class="pillar-row">
+              {ws.daily.launcherTags.map((t) => <span class="pillar">{t}</span>)}
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Chapter 2: Built Different -->
+  <section class="sec" id="beyond">
+    <div class="sec-h">
+      <div>
+        <div class="sec-eyebrow">{beyond.eyebrow}</div>
+        <h2>{beyond.h2}</h2>
+      </div>
+      <p>{beyond.lede}</p>
+    </div>
+
+    <div class="bento">
+      <!-- 04. Zero-WebView Native UI + Instant Re-Theming + Chat Settings -->
+      <article class="tile c6 plain">
+        <div class="tile-eyebrow">{beyond.nativeUi.eyebrow}</div>
+        <h3>{beyond.nativeUi.h3}</h3>
+        <p>{beyond.nativeUi.p}</p>
+        <div class="fig">
+          <div class="theme-demo">
+            <div class="theme-prompt">{beyond.nativeUi.themePrompt}</div>
+            <div class="theme-preview-card">
+              <div class="theme-card-top">
+                <span class="theme-card-badge">{beyond.nativeUi.themeBadge}</span>
+                <span class="theme-apply">{beyond.nativeUi.applyLabel}</span>
+              </div>
+              <div class="swatch-grid">
+                {beyond.nativeUi.presets.map((preset) => (
+                  <div class="swatch" style={`--sw-bg: ${preset.bg}; --sw-fg: ${preset.fg}; --sw-ac: ${preset.accent};`}>
+                    <span class="swatch-dot" aria-hidden="true"></span>
+                    <span>{preset.name}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div class="live-strip">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>{beyond.nativeUi.diffStatus}</span>
+          </div>
+          <div class="pillar-row">
+            {beyond.nativeUi.tags.map((tag) => <span class="pillar">{tag}</span>)}
+          </div>
+        </div>
+      </article>
+
+      <!-- 05. Effortless Long Sessions & Zero-Token Event Automation -->
+      <article class="tile c6 accent">
+        <div class="tile-eyebrow">{beyond.longRun.eyebrow}</div>
+        <h3>{beyond.longRun.h3}</h3>
+        <p>{beyond.longRun.p}</p>
+        <div class="fig">
+          <span class="eco-label">{beyond.longRun.handoffLabel}</span>
+          <ol class="handoff-list">
+            {beyond.longRun.handoffSteps.map((st, idx) => (
+              <li>
+                <span class="handoff-num">{String(idx + 1).padStart(2, '0')}</span>
+                <div>
+                  <b>{st.title}</b>
+                  <span>{st.detail}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="auto-box">
+            <span class="eco-label">{beyond.longRun.autoLabel}</span>
+            <div class="flow-strip">
+              {beyond.longRun.autoFlow.map((step, idx) => (
+                <>
+                  <span class="flow-node">{step}</span>
+                  {idx < beyond.longRun.autoFlow.length - 1 && <span class="flow-arr" aria-hidden="true">→</span>}
+                </>
+              ))}
+            </div>
+          </div>
+
+          <div class="live-strip">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>{beyond.longRun.status}</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06. Rooms, Parallel Workers & Open Portability (with live screenshot) -->
+      <article class="tile c12 showcase">
+        <div class="showcase-copy">
+          <div class="tile-eyebrow">{beyond.openCollab.eyebrow}</div>
+          <h3>{beyond.openCollab.h3}</h3>
+          <p>{beyond.openCollab.p}</p>
+          <ul class="hl-list">
+            {beyond.openCollab.highlights.map((item) => (
+              <li>
+                <b>{item.title}</b>
+                <span>{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="import-strip">
+            <span class="eco-label">{beyond.openCollab.importStripLabel}</span>
+            <div class="pillar-row">
+              {beyond.openCollab.importSources.map((src) => <span class="pillar">{src}</span>)}
+            </div>
+          </div>
+        </div>
         <figure class="shot-frame compact">
           <Image
             src={desktopWorkers}
             widths={[760, 1280, 1920]}
             sizes="(max-width: 900px) 100vw, 660px"
-            alt={cap.rooms.imageAlt}
+            loading="eager"
+            decoding="sync"
+            alt={beyond.openCollab.imageAlt}
           />
         </figure>
       </article>
 
-      <!-- 04. Any Model, Any Coding Agent, Real Action -->
-      <article class="tile c6">
-        <div class="tile-eyebrow">{cap.ecosystem.eyebrow}</div>
-        <h3>{cap.ecosystem.h3}</h3>
-        <p>{cap.ecosystem.p}</p>
-        <div class="fig eco-groups">
-          {cap.ecosystem.groups.map((group) => (
-            <div class="eco-row">
-              <span class="eco-label">{group.label}</span>
-              <div class="eco-tags">
-                {group.items.map((item) => <span class="tag">{item}</span>)}
-              </div>
-            </div>
-          ))}
+      <!-- 07. Native Multi-Device (Pixel GPU Terminal), Encrypted Peers & OS Sandboxes -->
+      <article class="tile c12 network-card">
+        <div class="network-head">
+          <div class="tile-eyebrow">{beyond.infra.eyebrow}</div>
+          <h3>{beyond.infra.h3}</h3>
+          <p>{beyond.infra.p}</p>
         </div>
-      </article>
-
-      <!-- 05. Built-In Daily Workspace & Multi-Machine Fleet -->
-      <article class="tile c6 plain">
-        <div class="tile-eyebrow">{cap.workspace.eyebrow}</div>
-        <h3>{cap.workspace.h3}</h3>
-        <p>{cap.workspace.p}</p>
-        <div class="fig">
-          <div class="stat-row">
-            {cap.workspace.stats.map((st) => (
-              <div class="mini-stat">
-                <strong>{st.value}</strong>
-                <span>{st.label}</span>
-              </div>
-            ))}
+        <div class="network-cols">
+          <div class="net-panel">
+            <h4>{beyond.infra.surfaces.title}</h4>
+            <p>{beyond.infra.surfaces.body}</p>
+            <ul>
+              {beyond.infra.surfaces.items.map((item) => <li>{item}</li>)}
+            </ul>
           </div>
-          <div class="pillar-row">
-            {cap.workspace.tags.map((tag) => <span class="pillar">{tag}</span>)}
+          <div class="net-panel">
+            <h4>{beyond.infra.security.title}</h4>
+            <p>{beyond.infra.security.body}</p>
+            <ul>
+              {beyond.infra.security.items.map((item) => <li>{item}</li>)}
+            </ul>
           </div>
+        </div>
+        <div class="net-strip">
+          {beyond.infra.strip.map((item) => <span class="net-pill">{item}</span>)}
         </div>
       </article>
     </div>

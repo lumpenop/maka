@@ -49,43 +49,93 @@ export interface Copy {
     platforms: string[];
     stageCaption: string;
   };
-  capabilities: {
+  workspace: {
     eyebrow: string;
     h2: string;
     lede: string;
-    native: {
+    baka: {
       eyebrow: string;
       h3: string;
       p: string;
-      surfaces: Array<{ name: string; detail: string }>;
+      highlights: Array<{ title: string; detail: string }>;
+      cardHeader: string;
+      cardBadge: string;
+      cardTitle: string;
+      cardBody: string;
+      cardActions: [string, string];
+      channelsLabel: string;
+      channels: string[];
+    };
+    stage: {
+      eyebrow: string;
+      h3: string;
+      p: string;
+      formats: Array<{ name: string; detail: string }>;
+      quoteCalloutLabel: string;
+      quotes: string[];
+      quoteAction: string;
+    };
+    daily: {
+      eyebrow: string;
+      h3: string;
+      p: string;
+      notesTitle: string;
+      notesBody: string;
+      notesTags: string[];
+      launcherTitle: string;
+      launcherBody: string;
+      launcherTags: string[];
+    };
+  };
+  beyond: {
+    eyebrow: string;
+    h2: string;
+    lede: string;
+    nativeUi: {
+      eyebrow: string;
+      h3: string;
+      p: string;
+      themePrompt: string;
+      themeBadge: string;
+      applyLabel: string;
+      presets: Array<{ name: string; bg: string; fg: string; accent: string }>;
+      diffStatus: string;
+      tags: string[];
+    };
+    longRun: {
+      eyebrow: string;
+      h3: string;
+      p: string;
+      handoffLabel: string;
+      handoffSteps: Array<{ title: string; detail: string }>;
+      autoLabel: string;
+      autoFlow: string[];
       status: string;
     };
-    bot: {
-      eyebrow: string;
-      h3: string;
-      p: string;
-      channels: string[];
-      pillars: string[];
-    };
-    rooms: {
+    openCollab: {
       eyebrow: string;
       h3: string;
       p: string;
       highlights: Array<{ title: string; detail: string }>;
       imageAlt: string;
+      importStripLabel: string;
+      importSources: string[];
     };
-    ecosystem: {
+    infra: {
       eyebrow: string;
       h3: string;
       p: string;
-      groups: Array<{ label: string; items: string[] }>;
-    };
-    workspace: {
-      eyebrow: string;
-      h3: string;
-      p: string;
-      stats: Array<{ value: string; label: string }>;
-      tags: string[];
+      surfaces: {
+        title: string;
+        body: string;
+        items: string[];
+      };
+      security: {
+        title: string;
+        body: string;
+        items: string[];
+      };
+      strip: string[];
     };
   };
   get: {
